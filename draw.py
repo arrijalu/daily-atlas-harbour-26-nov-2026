@@ -59,7 +59,8 @@ FEATURED = [
         place="STRAIT OF HORMUZ",
         headline="Two more tankers, and a 48-hour offer",
         dek=("IRGC says mines hit two tankers; Arab News counts a third "
-             "since Tuesday. Tehran offers to reopen Hormuz within 48 hours. "
+             "since Tuesday. Tehran offers to reopen Hormuz within 48 hours "
+             "of Washington lifting its naval blockade. "
              "About 12m b/d still move, some 10m crude (analyst estimate)."),
         art="f1.jpg", lat=26.5, lon=56.3,
         src="Reuters · Iran International · Arab News · Al Jazeera",
@@ -70,8 +71,8 @@ FEATURED = [
         headline="Fourteen economies, a number each",
         dek=("USTR finds 14 of 16 actionable under Section 301 and proposes "
              "duties: China to 20%, Vietnam 35%, India 25%, EU 15%, "
-             "Indonesia 18%. Comments close 5 January 2027; Mexico and "
-             "Norway cleared."),
+             "Indonesia 18%. Comments close 5 January 2027; no determination "
+             "for Mexico or Norway."),
         art="f2.jpg", lat=38.9, lon=-77.0,
         src="USTR · BBC · WWD · Reuters",
     ),
@@ -342,9 +343,10 @@ X1 = W - MARGIN
 COLW = X1 - X0                      # 968
 
 # These are measured, not guessed.  The featured row is taller than the
-# brief's 264..476 because a 157px illustration plus a caption block under it
-# leaves 124px for kicker, headline and dek, and the dek may not go below the
-# 11px floor: three of them at 11px need 281px in total.  The grid gives back
+# brief's 264..476 because a 141px illustration plus a caption block under it
+# leaves room for kicker, headline and dek, and the dek may not go below the
+# 11px floor: the two corrected deks in F1 and F2 now wrap to five lines at
+# 11px, so the art gives back 16px rather than any type drop under the floor.  The grid gives back
 # what it can (51px tiles instead of 58) and the bottom three bands sit on the
 # brief's own anchors exactly.
 BANDS = [
@@ -491,7 +493,7 @@ def draw_stats(d):
 
 # ------------------------------------------- stage d: featured and the grid
 FEAT_W = 314
-FEAT_ART_H = 157
+FEAT_ART_H = 141
 FEAT_GAP = 13
 
 
